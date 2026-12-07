@@ -1,0 +1,9 @@
+NAME               IMAGE                         COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+aaw-agent-1        aaw/agent:local               "docker-entrypoint.s…"   agent        2 minutes ago        Up About a minute             127.0.0.1:4011->4011/tcp
+aaw-api-1          aaw/api:local                 "docker-entrypoint.s…"   api          2 minutes ago        Up About a minute             127.0.0.1:4010->4010/tcp
+aaw-dynamodb-1     amazon/dynamodb-local:2.5.2   "java -jar DynamoDBL…"   dynamodb     2 minutes ago        Up About a minute             8000/tcp
+aaw-grafana-1      grafana/grafana:11.2.0        "/run.sh"                grafana      2 minutes ago        Up About a minute             127.0.0.1:3007->3000/tcp
+aaw-mcp-1          aaw/mcp:local                 "docker-entrypoint.s…"   mcp          2 minutes ago        Up About a minute             4012/tcp
+aaw-postgres-1     postgres:16.4-alpine          "docker-entrypoint.s…"   postgres     2 minutes ago        Up About a minute (healthy)   127.0.0.1:56433->5432/tcp
+aaw-prometheus-1   prom/prometheus:v2.55.1       "/bin/prometheus --c…"   prometheus   2 minutes ago        Up About a minute             127.0.0.1:9097->9090/tcp
+aaw-web-1          aaw/web:local                 "/docker-entrypoint.…"   web          About a minute ago   Up About a minute             127.0.0.1:8087->80/tcp

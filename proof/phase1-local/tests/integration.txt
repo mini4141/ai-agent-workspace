@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-2/repos/7-ai-agent-workspace
+
+ ✓ api/test/graphql.test.ts (2 tests) 165ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:45:57
+   Duration  4.39s (import 91%, transform 5%, tests 4%)
+
+JUNIT report written to C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-2/repos/7-ai-agent-workspace/proof/phase1-local/tests/integration-junit.xml

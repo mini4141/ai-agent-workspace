@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="20.864714">
+<testsuite name="capture\capture.spec.ts" timestamp="2026-12-07T09:47:06.555Z" hostname="capture" tests="3" failures="0" skipped="0" time="18.969" errors="0">
+<testcase name="headline flow" classname="capture\capture.spec.ts" time="1.559">
+</testcase>
+<testcase name="call widget" classname="capture\capture.spec.ts" time="6.964">
+</testcase>
+<testcase name="grafana dashboard" classname="capture\capture.spec.ts" time="10.446">
+</testcase>
+</testsuite>
+</testsuites>

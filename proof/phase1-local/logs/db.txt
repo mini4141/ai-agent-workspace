@@ -1,0 +1,20 @@
+# Postgres rows (docker compose exec postgres psql)
+ id |          title          |    due     | source 
+----+-------------------------+------------+--------
+  6 | Review the report       | 2026-12-08 | agent
+  5 | Review the report       | 2026-12-08 | agent
+  4 | Review the report       | 2026-12-08 | agent
+  3 | Review the report       | 2026-12-08 | agent
+  2 | Review the report 67936 | 2026-12-08 | agent
+(5 rows)
+
+ id |          title           
+----+--------------------------
+  1 | Quarterly report outline
+  2 | Onboarding checklist
+  3 | Roadmap ideas
+  4 | Incident retro
+  5 | Call notes: design sync
+  6 | integration note
+(6 rows)
+

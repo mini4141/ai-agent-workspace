@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.local/
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl.bak
+infra/lambda.zip
+test-results/
+playwright-report/
+*.log
+.pnpm-store/
+.vite/

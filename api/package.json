@@ -1,0 +1,24 @@
+{
+  "name": "@aaw/api",
+  "private": true,
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fastify/websocket": "^11.3.8",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "graphql": "^17.1.0",
+    "graphql-yoga": "^6.1.1",
+    "pg": "^8.23.1",
+    "prom-client": "^15.1.3",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2"
+  }
+}

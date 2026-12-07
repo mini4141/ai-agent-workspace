@@ -1,0 +1,7 @@
+# Prometheus counters from the API and agent
+http_requests_total{method="GET",route="/metrics",status="200"} 23
+http_requests_total{method="POST",route="/graphql",status="200"} 32
+tasks_created_total{source="agent"} 5
+agent_requests_total 7
+agent_tool_calls_total{tool="create_task"} 5
+agent_tool_calls_total{tool="search_notes"} 2

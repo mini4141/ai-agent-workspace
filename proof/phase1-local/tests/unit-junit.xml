@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="0.0234836">
+    <testsuite name="agent/test/agent.test.ts" timestamp="2026-12-07T09:45:55.507Z" hostname="DESKTOP-LSTSC86" tests="3" failures="0" errors="0" skipped="0" time="0.0234836">
+        <testcase classname="agent/test/agent.test.ts" name="mock LLM turns a reminder prompt into a create_task call with a due date" time="0.013606">
+        </testcase>
+        <testcase classname="agent/test/agent.test.ts" name="mock LLM turns a find prompt into a search_notes call and summarises it" time="0.0018863">
+        </testcase>
+        <testcase classname="agent/test/agent.test.ts" name="session store keeps the conversation between turns" time="0.004247">
+        </testcase>
+    </testsuite>
+</testsuites>

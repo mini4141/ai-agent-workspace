@@ -1,0 +1,83 @@
+name: aaw
+
+x-labels: &labels
+  project: ai-agent-workspace
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    labels: *labels
+    environment:
+      POSTGRES_USER: aaw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aaw-local-dev}
+      POSTGRES_DB: aaw
+    ports: ["127.0.0.1:56433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aaw"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  dynamodb:
+    image: amazon/dynamodb-local:2.5.2
+    labels: *labels
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+
+  api:
+    build: ./api
+    image: aaw/api:local
+    labels: *labels
+    environment:
+      DATABASE_URL: postgres://aaw:${POSTGRES_PASSWORD:-aaw-local-dev}@postgres:5432/aaw
+      SEED: "1"
+    ports: ["127.0.0.1:4010:4010"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  mcp:
+    build: ./mcp
+    image: aaw/mcp:local
+    labels: *labels
+    environment:
+      API_URL: http://api:4010
+    depends_on: [api]
+
+  agent:
+    build: ./agent
+    image: aaw/agent:local
+    labels: *labels
+    environment:
+      MCP_URL: http://mcp:4012/mcp
+      DYNAMODB_ENDPOINT: http://dynamodb:8000
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      AWS_REGION: ap-southeast-2
+      ANTHROPIC_API_KEY: ""
+    ports: ["127.0.0.1:4011:4011"]
+    depends_on: [mcp, dynamodb]
+
+  web:
+    build: ./web
+    image: aaw/web:local
+    labels: *labels
+    ports: ["127.0.0.1:8087:80"]
+    depends_on: [api, agent]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    labels: *labels
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9097:9090"]
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    labels: *labels
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: aaw-local-dev
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3007:3000"]
+    depends_on: [prometheus]

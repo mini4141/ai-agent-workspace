@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="10.800546">
+<testsuite name="e2e\agent.spec.ts" timestamp="2026-12-07T09:46:04.257Z" hostname="e2e" tests="1" failures="0" skipped="0" time="1.704" errors="0">
+<testcase name="a reminder prompt becomes a saved task through an MCP tool call" classname="e2e\agent.spec.ts" time="1.704">
+</testcase>
+</testsuite>
+<testsuite name="e2e\call.spec.ts" timestamp="2026-12-07T09:46:04.257Z" hostname="e2e" tests="1" failures="0" skipped="0" time="5.674" errors="0">
+<testcase name="two tabs join the call widget and the peers connect" classname="e2e\call.spec.ts" time="5.674">
+</testcase>
+</testsuite>
+</testsuites>
