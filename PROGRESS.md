@@ -21,7 +21,8 @@ Started: 2026-12-07. Cloud window: not started.
 - [x] `tests/`: test reports for unit, integration, e2e
 - [x] `logs/`: headline check, graphql.txt, db.txt, mcp-calls.txt
 - [x] screenshots 01-workspace, 02-agent-task, 03-call, 04-grafana
-- [x] `scripts/test-all.sh` green, CI green on main, proof index complete
+- [x] `scripts/test-all.sh` green, proof index complete
+- [ ] CI green on main
 
 ## Coverage matrix (SPECS section 2)
 - [x] TypeScript full stack with React and Node
@@ -30,8 +31,8 @@ Started: 2026-12-07. Cloud window: not started.
 - [x] LLM agents and MCP tools
 - [x] WebRTC
 - [x] State management and data fetching (TanStack Query, Zustand)
-- [x] AWS serverless and containers (Lambda, ECS, DynamoDB)
-- [x] Terraform
+- [ ] AWS serverless and containers (Lambda, ECS, DynamoDB)
+- [ ] Terraform
 - [x] Component library or widget (Svelte)
 - [x] Monitoring (Prometheus, Grafana)
 
