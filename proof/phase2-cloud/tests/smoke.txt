@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [e2e] › tests\e2e\agent.spec.ts:3:1 › a reminder prompt becomes a saved task through an MCP tool call (4.4s)
+
+  1 passed (6.2s)

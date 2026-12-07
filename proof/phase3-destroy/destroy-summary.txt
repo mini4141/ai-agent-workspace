@@ -1,0 +1,2 @@
+Destroy complete! Resources: 39 destroyed.
+cloud window end: 10:11Z

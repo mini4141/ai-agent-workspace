@@ -1,0 +1,5 @@
+# DynamoDB agent session item
+{
+    "session_id": "proof",
+    "updated_at": "2026-12-07T10:05:44.023Z"
+}

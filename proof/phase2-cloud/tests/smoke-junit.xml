@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="6.240628">
+<testsuite name="e2e\agent.spec.ts" timestamp="2026-12-07T10:06:22.890Z" hostname="e2e" tests="1" failures="0" skipped="0" time="4.414" errors="0">
+<testcase name="a reminder prompt becomes a saved task through an MCP tool call" classname="e2e\agent.spec.ts" time="4.414">
+</testcase>
+</testsuite>
+</testsuites>

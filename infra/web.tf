@@ -22,11 +22,20 @@ resource "aws_cloudfront_origin_access_control" "web" {
   signing_protocol                  = "sigv4"
 }
 
+data "aws_cloudfront_cache_policy" "optimized" {
+  name = "Managed-CachingOptimized"
+}
+
+data "aws_cloudfront_cache_policy" "disabled" {
+  name = "Managed-CachingDisabled"
+}
+
+data "aws_cloudfront_origin_request_policy" "all_viewer_no_host" {
+  name = "Managed-AllViewerExceptHostHeader"
+}
+
 locals {
-  caching_optimized  = "658327ea-f89d-4fab-a63d-7e88639e58f6"
-  caching_disabled   = "4135ea2d-6df8-44a3-9df3-4b5a7f36e6ae"
-  all_viewer_no_host = "b689b0a8-53d0-40ab-baf2-68738e2966ac"
-  dynamic_paths      = { graphql = "/graphql*", healthz = "/healthz", signal = "/signal*" }
+  dynamic_paths = { graphql = "/graphql*", healthz = "/healthz", signal = "/signal*" }
 }
 
 resource "aws_cloudfront_distribution" "web" {
@@ -66,7 +75,7 @@ resource "aws_cloudfront_distribution" "web" {
     viewer_protocol_policy = "redirect-to-https"
     allowed_methods        = ["GET", "HEAD"]
     cached_methods         = ["GET", "HEAD"]
-    cache_policy_id        = local.caching_optimized
+    cache_policy_id        = data.aws_cloudfront_cache_policy.optimized.id
     compress               = true
   }
 
@@ -78,8 +87,8 @@ resource "aws_cloudfront_distribution" "web" {
       viewer_protocol_policy   = "redirect-to-https"
       allowed_methods          = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
       cached_methods           = ["GET", "HEAD"]
-      cache_policy_id          = local.caching_disabled
-      origin_request_policy_id = local.all_viewer_no_host
+      cache_policy_id          = data.aws_cloudfront_cache_policy.disabled.id
+      origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_no_host.id
     }
   }
 
@@ -89,8 +98,8 @@ resource "aws_cloudfront_distribution" "web" {
     viewer_protocol_policy   = "redirect-to-https"
     allowed_methods          = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
     cached_methods           = ["GET", "HEAD"]
-    cache_policy_id          = local.caching_disabled
-    origin_request_policy_id = local.all_viewer_no_host
+    cache_policy_id          = data.aws_cloudfront_cache_policy.disabled.id
+    origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_no_host.id
   }
 
   restrictions {

@@ -1,0 +1,93 @@
+# Deployed resources (terraform state list, then key describe calls). Account IDs redacted.
+data.archive_file.agent
+data.aws_availability_zones.available
+data.aws_cloudfront_cache_policy.disabled
+data.aws_cloudfront_cache_policy.optimized
+data.aws_cloudfront_origin_request_policy.all_viewer_no_host
+aws_apigatewayv2_api.agent
+aws_apigatewayv2_integration.agent
+aws_apigatewayv2_route.chat
+aws_apigatewayv2_stage.default
+aws_cloudfront_distribution.web
+aws_cloudfront_origin_access_control.web
+aws_cloudwatch_log_group.agent
+aws_cloudwatch_log_group.api
+aws_db_instance.main
+aws_db_subnet_group.main
+aws_dynamodb_table.sessions
+aws_ecr_repository.api
+aws_ecs_cluster.main
+aws_ecs_service.api
+aws_ecs_task_definition.api
+aws_iam_role.agent
+aws_iam_role.task_execution
+aws_iam_role_policy.agent
+aws_iam_role_policy_attachment.task_execution
+aws_internet_gateway.main
+aws_lambda_function.agent
+aws_lambda_permission.apigw
+aws_lb.main
+aws_lb_listener.http
+aws_lb_target_group.api
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.web
+aws_s3_bucket_policy.web
+aws_s3_bucket_public_access_block.web
+aws_security_group.alb
+aws_security_group.api
+aws_security_group.db
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.main
+random_id.suffix
+random_password.db
+
+# ECS service
+[
+    {
+        "status": "ACTIVE",
+        "desired": 1,
+        "running": 1,
+        "launchType": "FARGATE"
+    }
+]
+# RDS
+[
+    {
+        "id": "aaw",
+        "class": "db.t4g.micro",
+        "engine": "postgres",
+        "version": "16.13",
+        "public": false,
+        "multiAz": false,
+        "status": "available"
+    }
+]
+# Lambda
+{
+    "runtime": "nodejs20.x",
+    "memory": 512,
+    "timeout": 30,
+    "state": "Active"
+}
+# DynamoDB
+{
+    "name": "aaw-agent-sessions",
+    "billing": "PAY_PER_REQUEST",
+    "status": "ACTIVE",
+    "items": 0
+}
+# CloudFront
+[
+    {
+        "status": "Deployed",
+        "origins": 3,
+        "price": "PriceClass_100"
+    }
+]
+# S3 web bucket objects
+assets/index-D0LkbgwX.css 1187 bytes
+assets/index-WWVjmIJy.js 217932 bytes
+index.html 403 bytes

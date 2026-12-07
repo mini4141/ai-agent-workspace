@@ -1,0 +1,16 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="1" errors="0" time="21.499905">
+<testsuite name="capture\capture.spec.ts" timestamp="2026-12-07T10:05:59.497Z" hostname="capture" tests="3" failures="0" skipped="1" time="19.522" errors="0">
+<testcase name="headline flow" classname="capture\capture.spec.ts" time="8.444">
+</testcase>
+<testcase name="call widget" classname="capture\capture.spec.ts" time="10.76">
+</testcase>
+<testcase name="grafana dashboard" classname="capture\capture.spec.ts">
+<properties>
+<property name="skip" value="Grafana runs locally only">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+</testsuites>

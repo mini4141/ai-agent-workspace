@@ -1,0 +1,2 @@
+# GraphQL tasks on RDS through CloudFront and the ALB
+{"data":{"tasks":[{"id":"2","title":"Review the report","due":"2026-12-08","source":"agent","createdAt":"2026-12-07T10:05:43.967Z"},{"id":"1","title":"Review the report","due":"2026-12-08","source":"agent","createdAt":"2026-12-07T10:05:24.738Z"}]}}

@@ -1,0 +1,13 @@
+# Agent reminder flow through CloudFront, API Gateway and Lambda (SSE)
+event: tool_call
+data: {"type":"tool_call","name":"create_task","args":{"title":"Review the report","due":"2026-12-08"}}
+
+event: tool_result
+data: {"type":"tool_result","name":"create_task","result":{"id":"2","title":"Review the report","due":"2026-12-08","source":"agent"}}
+
+event: text
+data: {"type":"text","text":"Done. I created the task \"Review the report\" due 2026-12-08."}
+
+event: done
+data: {"type":"done","sessionId":"proof"}
+

@@ -1,0 +1,25 @@
+== tagging API (Project=ai-agent-workspace), ap-southeast-2 and us-east-1 (CloudFront)
+arn:aws:ecs:ap-southeast-2:<account-id>:task-definition/aaw-api:1
+arn:aws:ecs:ap-southeast-2:<account-id>:cluster/aaw
+arn:aws:ecs:ap-southeast-2:<account-id>:service/aaw/api
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetResources operation: User: arn:aws:iam::<account-id>:user/ai-agent-workspace-deployer is not authorized to perform: tag:GetResources with an explicit deny in a service control policy: arn:aws:organizations::<account-id>:policy/o-43cw2p5ayc/service_control_policy/p-tk28l0ho
+== direct checks
+ok    ECS clusters
+ok    load balancers
+ok    target groups
+ok    RDS instances
+ok    DynamoDB tables
+ok    Lambda functions
+ok    API Gateway APIs
+ok    CloudFront distributions
+ok    S3 buckets
+ok    ECR repositories
+ok    NAT gateways
+ok    VPCs
+ok    log groups
+ok    IAM roles
+verify-destroyed: nothing billable left
+
+# direct confirmation of the stale tag entries
+INACTIVE

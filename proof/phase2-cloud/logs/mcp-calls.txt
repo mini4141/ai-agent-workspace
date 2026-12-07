@@ -1,0 +1,3 @@
+# Lambda log lines for MCP tool calls (CloudWatch)
+2026-12-07T10:05:24.781Z	58010183-0ee6-4e75-99c0-c45d2a2a064e	INFO	{"msg":"mcp_tool_call","tool":"create_task","args":{"title":"Review the report","due":"2026-12-08"},"result":{"id":"1","title":"Review the report","due":"2026-12-08","source":"agent"}}
+

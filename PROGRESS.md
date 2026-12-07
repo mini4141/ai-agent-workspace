@@ -1,6 +1,6 @@
 # PROGRESS
 
-Started: 2026-12-07. Cloud window: not started.
+Started: 2026-12-07. Cloud window started: 09:53Z (deploy.sh). Destroyed and verified: 10:11Z (about 18 minutes, estimated cost under $0.25).
 
 ## Baseline (before Phase 0)
 
@@ -31,18 +31,18 @@ Started: 2026-12-07. Cloud window: not started.
 - [x] LLM agents and MCP tools
 - [x] WebRTC
 - [x] State management and data fetching (TanStack Query, Zustand)
-- [ ] AWS serverless and containers (Lambda, ECS, DynamoDB)
-- [ ] Terraform
+- [x] AWS serverless and containers (Lambda, ECS, DynamoDB)
+- [x] Terraform
 - [x] Component library or widget (Svelte)
 - [x] Monitoring (Prometheus, Grafana)
 
 ## Phase 2: cloud (AWS)
-- [ ] `screenshots/01-cloud-....png` headline behaviour on the cloud
-- [ ] `logs/` smoke output, `resources.txt`
+- [x] `screenshots/01-cloud-....png` headline behaviour on the cloud
+- [x] `logs/` smoke output, `resources.txt`
 
 ## Phase 3: destroy
-- [ ] `destroy.sh` run, `verify-destroyed.sh` exit 0, output saved
+- [x] `destroy.sh` run, `verify-destroyed.sh` exit 0, output saved
 
 ## Phase 4: write-up
-- [ ] `docs/PORTFOLIO.md`, README, proof index
+- [x] `docs/PORTFOLIO.md`, README, proof index
 - [ ] Disk cleanup check passed

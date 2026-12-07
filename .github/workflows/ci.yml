@@ -37,3 +37,5 @@ jobs:
       - run: pnpm exec playwright test --project=e2e
       - if: failure()
         run: docker compose logs --tail 80
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra init -backend=false && terraform -chdir=infra validate
