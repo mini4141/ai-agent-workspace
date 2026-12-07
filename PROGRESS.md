@@ -45,4 +45,4 @@ Started: 2026-12-07. Cloud window started: 09:53Z (deploy.sh). Destroyed and ver
 
 ## Phase 4: write-up
 - [x] `docs/PORTFOLIO.md`, README, proof index
-- [ ] Disk cleanup check passed
+- [x] Disk cleanup check passed (free 53,455 MB vs baseline 52,820 MB)
